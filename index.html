@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Expo — Indoor Map (CSS)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="badge">E5</div>
+      <div class="title">
+        <div class="h1">Expo IA & Industria 5.0</div>
+        <div class="h2">Mapa indoor • Expositores • AR</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="btnOpenPanel" class="pill primary" type="button">Expositores</button>
+      <button id="btnResetView" class="pill" type="button" title="Reiniciar vista">Reset</button>
+      <button id="btnZoomOut" class="pill" type="button" title="Zoom -">−</button>
+      <button id="btnZoomIn" class="pill" type="button" title="Zoom +">+</button>
+    </div>
+  </header>
+
+  <main class="app">
+
+    <!-- MAP -->
+    <section class="mapArea">
+      <div class="mapFrame" id="mapFrame">
+        <div class="mapStage" id="mapStage">
+          <!-- Se dibuja por JS: áreas + stands -->
+        </div>
+      </div>
+
+      <div class="hint" id="hint">
+        Arrastra el plano para mover • Usa + / − para zoom • Selecciona un stand en el panel
+      </div>
+    </section>
+
+    <!-- PANEL -->
+    <aside class="panel" id="panel" aria-hidden="true">
+      <div class="panelHeader">
+        <div>
+          <div class="panelTitle">Expositores</div>
+          <div class="panelMeta"><span id="statVisible">0</span> visibles • <span id="statTotal">0</span> total</div>
+        </div>
+        <button id="btnClosePanel" class="iconBtn" type="button" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="panelBody">
+        <label class="label">Buscar expositor / stand</label>
+        <input id="q" class="input" placeholder="Ej. 405, Coca Cola, Taller, Alimentos..." />
+
+        <label class="label">Categoría</label>
+        <select id="cat" class="select">
+          <option value="all">Todas</option>
+        </select>
+
+        <div id="chips" class="chips"></div>
+
+        <div class="divider"></div>
+
+        <div class="sectionTitle">Stands</div>
+        <div id="standList" class="standList"></div>
+      </div>
+    </aside>
+
+    <div class="overlay" id="overlay" hidden></div>
+
+  </main>
+
+  <!-- POPUP floating -->
+  <div id="popup" class="popup" hidden></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
